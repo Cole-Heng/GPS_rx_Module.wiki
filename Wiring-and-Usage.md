@@ -22,3 +22,19 @@
 | GND         | GND         |
 | SDA         | SDA         |
 | SCL         | SCL         |
+
+## Misc.
+Connect a button to 5v on one end and connect the other end to GND through a 5.1k-ohm resistor and to Arduino pin 2
+
+# Running the Project
+Install the [SparkFun GNSS](https://github.com/sparkfun/SparkFun_u-blox_GNSS_Arduino_Library) Arduino library and the LiquidCrystal library using the Arduino library manager. Open the `SAM-M8Q_characterization.ino` file in the Arduino IDE, compile, and upload to your Arduino board. The LCD will show all commands and the distance result so the use of the serial monitor is not required. However, for debugging purposes, the latitude and longitude of each point and the distance between them is logged to the serial monitor running at baud rate 115200.
+
+The program runs as follows:
+| Code Action                                            | What Screen Displays      | What to do                          |
+|--------------------------------------------------------|---------------------------|-------------------------------------|
+| Startup                                                | "Running"                 | wait                                |
+| Waiting for first location (start of loop)             | "Press to cap location #1"| Push the button                     |
+| First set of coordinates logged                        | "Captured #1"             | wait and move to next position      |
+| Waiting for second location                            | "Press to cap location #2"| Push the button                     |
+| Second set of coordinates logged                       | "Captured #2"             | wait                                |
+| Displays the distance between the two points in meters | "Dist = ##.##m"           | Push the button to start loop again |
